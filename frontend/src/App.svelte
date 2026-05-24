@@ -4,6 +4,7 @@
     let playing = $state(false);
     let error = $state(null);
     let loading = $state(false);
+    let gain = $state(0.5);
 
     async function toggle() {
         error = null;
@@ -37,6 +38,12 @@
             ▶ play
         {/if}
     </button>
+
+    <label class="gain">
+        <span>gain: {Math.round(gain * 100)}%</span>
+        <input type="range" min="0" max="1" step="0.01" bind:value={gain}
+            oninput={() => audioEngine.setGain(gain)} />
+    </label>
 
     {#if error}
         <p class="error">{error}</p>
@@ -75,6 +82,19 @@
     button:hover:not(:disabled) {
         border-color: #2ecc71;
         color: #2ecc71;
+    }
+
+    .gain {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.85rem;
+        width: 100%;
+    }
+
+    .gain input {
+        width: 100%;
     }
 
     .error {

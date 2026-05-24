@@ -5,6 +5,10 @@ export class AudioEngine {
         this.running = false;
     }
 
+    setGain(value) {
+        this.workletNode?.port.postMessage({ type: "set-gain", value });
+    }
+
     async start() {
         if (this.running) return;
 

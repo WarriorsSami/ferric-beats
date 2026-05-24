@@ -1,3 +1,5 @@
+/* global AudioWorkletProcessor, registerProcessor, sampleRate */
+
 /**
  * Runs on the real-time audio thread.
  * Receives raw WASM bytes via MessagePort — no wasm-bindgen, pure FFI.
@@ -8,6 +10,7 @@ class DspProcessor extends AudioWorkletProcessor {
         this.wasm = null;
         this.outputBuf = null;
         this.ready = false;
+        this.gain = 0.5;
         this._processCount = 0;
 
         this.port.onmessage = async (event) => {
@@ -18,6 +21,8 @@ class DspProcessor extends AudioWorkletProcessor {
                     console.error("[dsp-processor] init failed:", err);
                     this.port.postMessage({ type: "error", message: err.message });
                 }
+            } else if (event.data.type === "set-gain") {
+                this.gain = event.data.value;
             }
         };
     }
@@ -43,7 +48,7 @@ class DspProcessor extends AudioWorkletProcessor {
         if (!this.ready) return true;
 
         // Ask Rust to fill the buffer (sampleRate is an AudioWorklet global)
-        this.wasm.process(sampleRate);
+        this.wasm.process(sampleRate, this.gain);
 
         // Log first few calls to verify data
         if (this._processCount < 3) {

@@ -14,14 +14,14 @@ pub unsafe extern "C" fn get_output_ptr() -> *const f32 {
     (&raw const OUTPUT_BUF).cast()
 }
 
-/// Fills the static output buffer with one block of 440 Hz sine.
+/// Fills the static output buffer with one block of 440 Hz sine, scaled by gain.
 #[unsafe(no_mangle)]
-pub extern "C" fn process(sample_rate: f32) {
+pub extern "C" fn process(sample_rate: f32, gain: f32) {
     unsafe {
-        process_sine(
-            &mut *(&raw mut OUTPUT_BUF),
-            sample_rate,
-            &mut *(&raw mut PHASE),
-        );
+        let buf = &mut *(&raw mut OUTPUT_BUF);
+        process_sine(buf, sample_rate, &mut *(&raw mut PHASE));
+        for sample in buf.iter_mut() {
+            *sample *= gain;
+        }
     }
 }
