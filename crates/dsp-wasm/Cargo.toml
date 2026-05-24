@@ -1,0 +1,15 @@
+[package]
+name = "dsp-wasm"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+dsp-core = { path = "../dsp-core" }
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
