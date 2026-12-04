@@ -14,9 +14,9 @@ Most WASM tutorials stop at "hello world in the browser." Most audio tutorials s
 │                                                             │
 │  Svelte UI                audio-engine.js                   │
 │  ┌──────────────┐         ┌──────────────────────┐          │
-│  │ Play/Stop    │────────▶│ AudioContext          │          │
-│  │ Faders       │         │ AudioWorkletNode      │          │
-│  │ Color select │         │ fetch() .wasm binary  │          │
+│  │ Play/Stop    │────────▶│ AudioContext         │          │
+│  │ Faders       │         │ AudioWorkletNode     │          │
+│  │ Color select │         │ fetch() .wasm binary │          │
 │  │ Mute/Solo    │         └──────────┬───────────┘          │
 │  │ Master gain  │                    │                      │
 │  └──────────────┘                    │                      │
